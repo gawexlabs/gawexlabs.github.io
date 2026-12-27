@@ -3,24 +3,198 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Gawex Labs</title>
+<title>Döner İmparatorluğu · The Gawex Labs</title>
+<meta name="description" content="Döner İmparatorluğu: kendi döner dükkânını aç, çiftliğini kur, şubelerle döner imparatoru ol. The Gawex Labs'in mobil oyunu.">
+<meta property="og:title" content="Döner İmparatorluğu">
+<meta property="og:description" content="Kendi döner dükkânını aç, çiftliğini kur, şubelerle döner imparatoru ol!">
+<meta property="og:image" content="https://play-lh.googleusercontent.com/pcsb/AEecphYZUvrLWmzO4MJJpe1_324jz3QsCS9Ia3nNh2st03yT0K9ege0UC8ZL0KQSDnWj7uiT43E9Zwj-EGK-liU5NNhSnNhoeZg=s512">
+<link rel="icon" href="https://play-lh.googleusercontent.com/pcsb/AEecphYZUvrLWmzO4MJJpe1_324jz3QsCS9Ia3nNh2st03yT0K9ege0UC8ZL0KQSDnWj7uiT43E9Zwj-EGK-liU5NNhSnNhoeZg=s64">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:720px;margin:0 auto;padding:40px 20px;line-height:1.6;color:#222;background:#fffaf3}
-h1{color:#b3261e;margin-bottom:.2rem}
-.card{background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin-top:24px}
-a.btn{display:inline-block;background:#01875f;color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600;margin-top:8px}
-small{color:#777}
+:root{
+  --tente:#d62718;      /* tente kırmızısı */
+  --tente-koyu:#a81b10;
+  --cini:#1e5b9a;       /* çini mavisi */
+  --kahve:#3a2418;      /* metin */
+  --misir:#f6b627;      /* para sarısı */
+  --ahsap:#efb46a;      /* dükkân zemini */
+  --ahsap-koyu:#d99a4e;
+  --beyaz:#ffffff;
+  --sayfa:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Rubik",system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--kahve);background:var(--beyaz)}
+img{max-width:100%;display:block}
+a{color:var(--cini)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cini);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--sayfa);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
+
+/* ---------- tente: sayfanın tek gösterişli öğesi ---------- */
+.tente{position:relative;height:118px;
+  background:repeating-linear-gradient(90deg,var(--tente) 0 64px,var(--beyaz) 64px 128px);
+  box-shadow:inset 0 -14px 18px -10px rgba(0,0,0,.18)}
+.tente::after{content:"";position:absolute;left:0;right:0;bottom:-30px;height:30px;
+  background:
+    radial-gradient(circle at 32px 0,var(--tente) 31px,transparent 32px) 0 0/128px 30px repeat-x,
+    radial-gradient(circle at 96px 0,var(--beyaz) 31px,transparent 32px) 0 0/128px 30px repeat-x;
+  filter:drop-shadow(0 5px 3px rgba(0,0,0,.15))}
+.ust{position:absolute;inset:0;display:flex;align-items:center}
+.ust .wrap{width:100%;display:flex;justify-content:space-between;align-items:center}
+.stuyo{font-family:"Baloo 2";font-weight:800;font-size:20px;color:var(--beyaz);background:var(--kahve);padding:4px 14px 2px;border-radius:10px;text-decoration:none}
+.ust nav a{font-weight:600;color:var(--kahve);background:var(--beyaz);padding:6px 14px;border-radius:999px;text-decoration:none;font-size:15px;margin-left:6px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+
+/* ---------- giriş ---------- */
+.giris{padding:84px 0 72px;overflow:hidden}
+.giris .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.tabela{display:flex;flex-direction:column;gap:18px;align-items:flex-start;margin-bottom:20px}
+.tabela img{width:104px;height:104px;border-radius:26px;box-shadow:0 6px 0 var(--tente-koyu),0 12px 24px rgba(0,0,0,.18)}
+.giris h1{font-size:clamp(42px,5.4vw,70px);font-weight:800;color:var(--tente);letter-spacing:-.01em}
+.giris .alt{font-size:21px;max-width:30ch;margin:0 0 30px}
+.indir{display:inline-flex;align-items:center;gap:12px;background:var(--kahve);color:var(--beyaz);text-decoration:none;padding:12px 22px 12px 16px;border-radius:14px;box-shadow:0 5px 0 #1c110b;transition:transform .12s,box-shadow .12s}
+.indir:hover{transform:translateY(2px);box-shadow:0 3px 0 #1c110b}
+.indir svg{width:30px;height:30px;flex:none}
+.indir small{display:block;font-size:12px;opacity:.8;line-height:1.2}
+.indir b{font-family:"Baloo 2";font-size:22px;font-weight:800;line-height:1.1}
+.bilgi{margin-top:18px;font-size:15px;color:#7a5a44}
+
+.telefonlar{position:relative;height:520px}
+.tel{position:absolute;width:240px;border-radius:30px;border:8px solid var(--kahve);overflow:hidden;background:var(--kahve);box-shadow:0 18px 40px rgba(58,36,24,.28)}
+.tel img{aspect-ratio:9/16;object-fit:cover;width:100%}
+.tel.t1{left:2%;top:46px;transform:rotate(-7deg)}
+.tel.t2{left:31%;top:0;z-index:2}
+.tel.t3{left:60%;top:56px;transform:rotate(7deg)}
+
+/* ---------- ahşap bant: dükkânın zemini ---------- */
+.zemin{background:
+  repeating-linear-gradient(180deg,transparent 0 46px,var(--ahsap-koyu) 46px 48px),
+  var(--ahsap);
+  padding:72px 0 80px}
+.zemin h2{font-size:clamp(34px,4vw,48px);font-weight:800;color:var(--kahve);margin-bottom:28px}
+.ozellikler{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 28px;list-style:none;margin:0;padding:0}
+.ozellikler li{background:var(--beyaz);border-radius:18px;padding:20px 22px 20px 78px;position:relative;box-shadow:0 4px 0 var(--ahsap-koyu)}
+.ozellikler li::before{content:attr(data-ikon);position:absolute;left:20px;top:18px;font-size:38px;line-height:1}
+.ozellikler h3{font-size:24px;font-weight:800;color:var(--tente);margin-bottom:4px}
+.ozellikler p{margin:0;font-size:16px}
+
+/* ---------- ekran görüntüleri ---------- */
+.ekranlar{padding:80px 0 40px}
+.ekranlar h2{font-size:clamp(30px,3.6vw,42px);font-weight:800;margin-bottom:24px}
+.serit{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:18px;overflow-x:auto;padding:4px 4px 18px;scroll-snap-type:x mandatory}
+.serit img{border-radius:20px;aspect-ratio:9/16;object-fit:cover;scroll-snap-align:start;box-shadow:0 8px 20px rgba(58,36,24,.18)}
+
+/* ---------- stüdyo ---------- */
+.studyo{padding:56px 0 72px}
+.studyo .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.studyo h2{font-size:34px;font-weight:800;color:var(--cini);margin-bottom:10px}
+.studyo p{margin:0 0 12px;max-width:52ch}
+.iletisim{border:3px solid var(--cini);border-radius:20px;padding:22px 24px}
+.iletisim h3{font-size:24px;font-weight:800;margin-bottom:6px}
+.iletisim a{font-weight:600}
+
+footer{background:var(--kahve);color:#f3e3d3;padding:28px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{color:var(--beyaz)}
+
+@media (max-width:860px){
+  .tente{height:92px}
+  .ust nav a:not(:last-child){display:none}
+  .giris{padding:64px 0 40px}
+  .giris .wrap{grid-template-columns:1fr;text-align:center}
+  .tabela{align-items:center}
+  .giris .alt{margin-left:auto;margin-right:auto}
+  .telefonlar{height:min(90vw,400px);max-width:420px;margin:0 auto;width:100%}
+  .tel{width:46%;border-width:6px;border-radius:24px}
+  .tel.t1{left:0;top:40px}.tel.t2{left:27%}.tel.t3{left:54%;top:48px}
+  .ozellikler{grid-template-columns:1fr}
+  .studyo .wrap{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.indir{transition:none}}
 </style>
 </head>
 <body>
-<h1>The Gawex Labs</h1>
-<p>Bağımsız mobil oyun stüdyosu.</p>
-<div class="card">
-<h2>Döner İmparatorluğu</h2>
-<p>Kendi döner dükkânını aç, çiftliğini kur, şubelerle döner imparatoru ol!</p>
-<a class="btn" href="https://play.google.com/store/apps/details?id=com.donerimparatorlugu.oyun">Google Play'den indir</a>
-<p><small><a href="https://claude.ai/artifact/6USnEJNeted3Gfdm2Yq7dD">Gizlilik politikası</a></small></p>
-</div>
-<p><small>İletişim: <a href="mailto:potentia.net@gmail.com">potentia.net@gmail.com</a></small></p>
+
+<header class="tente">
+  <div class="ust"><div class="wrap">
+    <a class="stuyo" href="#">The Gawex Labs</a>
+    <nav><a href="#oyun">Oyun</a><a href="#studyo">Stüdyo</a><a href="gizlilik.html">Gizlilik</a></nav>
+  </div></div>
+</header>
+
+<main>
+<section class="giris" id="oyun">
+  <div class="wrap">
+    <div>
+      <div class="tabela">
+        <img src="https://play-lh.googleusercontent.com/pcsb/AEecphYZUvrLWmzO4MJJpe1_324jz3QsCS9Ia3nNh2st03yT0K9ege0UC8ZL0KQSDnWj7uiT43E9Zwj-EGK-liU5NNhSnNhoeZg=s256" alt="Döner İmparatorluğu simgesi: dürüm tutan bıyıklı usta">
+        <h1>Döner İmparatorluğu</h1>
+      </div>
+      <p class="alt">Mahallenin küçük döner tezgâhını aç, ocakları yak, çiftliğini kur ve şubelerle döner imparatoru ol.</p>
+      <a class="indir" href="https://play.google.com/store/apps/details?id=com.donerimparatorlugu.oyun">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#fbbc04" d="M16.8 8.6 13.4 12l3.4 3.4 3.9-2.2c.9-.5.9-1.8 0-2.3z"/><path fill="#4285f4" d="M3.6 1.8c.3-.2.8-.2 1.2 0l12 6.8-3.4 3.4z"/><path fill="#ea4335" d="M13.4 12l3.4 3.4-12 6.8c-.4.2-.9.2-1.2 0z"/></svg>
+        <span><small>Ücretsiz indir</small><b>Google Play</b></span>
+      </a>
+      <p class="bilgi">Android için ücretsiz. İnternet olmadan da oynanır.</p>
+    </div>
+    <div class="telefonlar" aria-hidden="true">
+      <div class="tel t1"><img src="https://play-lh.googleusercontent.com/pcsb/AEecphbprbWDEc2bebPiwb_cLPIC1Ti99xRvTZ5mFAUqu-I_gbe_5rGMhVoj_x2GO8-rdOzuS-xp_HwV_Q4TGlW-GOTqsr0wjCQ=w540" alt=""></div>
+      <div class="tel t2"><img src="https://play-lh.googleusercontent.com/pcsb/AEecphZixYZ_RyOVSN9CuCXlUnw0OKfdEk8mbOu7HSozl6TU-siFQwEBWdH-ODCEv6AgHcRX-br5wjD6QujI4eb1L_9s9EYuJRXh=w540" alt=""></div>
+      <div class="tel t3"><img src="https://play-lh.googleusercontent.com/pcsb/AEecphb95idqbh7pPzcotOnfKZ05_Ua_mu9U_oC0CT7WSquFgPwn3L4jCNvQDrKBYOVfPoSs7eFLw3g4-EIOeHYyLbopOtDEyYE=w540" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<section class="zemin">
+  <div class="wrap">
+    <h2>Dükkânında seni neler bekliyor</h2>
+    <ul class="ozellikler">
+      <li data-ikon="🥙"><h3>Döneri sen kes</h3><p>Ocaktan dürümleri al, tezgâha bırak, kasadan paranı topla. Ayran dolabı, lahmacun fırını ve masalar aç.</p></li>
+      <li data-ikon="👨‍🍳"><h3>Ekibini kur</h3><p>Usta, kasiyer, temizlikçi ve kurye tut. Yorulan çalışanlarını çay ocağında dinlendir.</p></li>
+      <li data-ikon="🐄"><h3>Kendi çiftliğin</h3><p>Kümes ve ahır kur, hayvanları besle, döner etini atölyede kendin hazırla.</p></li>
+      <li data-ikon="🛵"><h3>Paket servis ve şubeler</h3><p>Kuryelerle siparişleri yetiştir, yeni şubeler aç, oyun kapalıyken bile kazan.</p></li>
+      <li data-ikon="⭐"><h3>Müşteriyi memnun et</h3><p>Hızlı servis, temiz dükkân, yüksek puan. Ünlüler, zabıta ve rakip dönerci de işin içinde.</p></li>
+      <li data-ikon="🌙"><h3>Yaşayan bir mahalle</h3><p>Gece ve gündüz, yağmur ve kar, maç akşamları ve iftar vakti.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="ekranlar">
+  <div class="wrap">
+    <h2>Oyundan kareler</h2>
+    <div class="serit" tabindex="0" aria-label="Ekran görüntüleri, yana kaydırılabilir">
+      <img loading="lazy" src="https://play-lh.googleusercontent.com/pcsb/AEecphZixYZ_RyOVSN9CuCXlUnw0OKfdEk8mbOu7HSozl6TU-siFQwEBWdH-ODCEv6AgHcRX-br5wjD6QujI4eb1L_9s9EYuJRXh=w540" alt="Dükkân: tezgâh, kasa ve müşteriler">
+      <img loading="lazy" src="https://play-lh.googleusercontent.com/pcsb/AEecphbprbWDEc2bebPiwb_cLPIC1Ti99xRvTZ5mFAUqu-I_gbe_5rGMhVoj_x2GO8-rdOzuS-xp_HwV_Q4TGlW-GOTqsr0wjCQ=w540" alt="Çiftlik: inekler, tavuklar ve yem silosu">
+      <img loading="lazy" src="https://play-lh.googleusercontent.com/pcsb/AEecphb95idqbh7pPzcotOnfKZ05_Ua_mu9U_oC0CT7WSquFgPwn3L4jCNvQDrKBYOVfPoSs7eFLw3g4-EIOeHYyLbopOtDEyYE=w540" alt="Gece vardiyası ve paket siparişleri">
+      <img loading="lazy" src="https://play-lh.googleusercontent.com/pcsb/AEecphZLJ0v3H8T9qFJMVc7tYcEyCPZL4ebn-Wfq4_7e5lgSopD_zKzbScrbUrh-lFF6poxdVBusIRxOFWHUuEutVJ09-coYcFXn=w540" alt="İmparatorluk ekranı: ustalık ağacı">
+    </div>
+  </div>
+</section>
+
+<section class="studyo" id="studyo">
+  <div class="wrap">
+    <div>
+      <h2>The Gawex Labs</h2>
+      <p>Türkiye'de küçük, bağımsız bir mobil oyun stüdyosuyuz. Tanıdık yerleri, mahalle esnafını ve günlük hayatı rahat oynanan oyunlara dönüştürüyoruz.</p>
+      <p>Döner İmparatorluğu ilk oyunumuz. Oyuncularımızın önerileriyle güncellemeye devam ediyoruz.</p>
+    </div>
+    <div class="iletisim">
+      <h3>Bize yazın</h3>
+      <p>Hata bildirimi, öneri ya da iş birliği için:<br><a href="mailto:potentia.net@gmail.com">potentia.net@gmail.com</a></p>
+      <p>Oyunu beğendiyseniz Google Play'de yorum bırakmanız bize çok yardımcı olur.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 The Gawex Labs</span>
+    <span><a href="gizlilik.html">Gizlilik politikası</a></span>
+  </div>
+</footer>
+
 </body>
 </html>
